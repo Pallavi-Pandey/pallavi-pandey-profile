@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pallavi Pandey — Portfolio
 
-## Getting Started
+Personal portfolio site: experience, talks and workshops, projects, skills, and contact details.
 
-First, run the development server:
+**Live:** https://pallavipandey.vercel.app
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion for animations (respects the OS "reduce motion" setting)
+- Lucide icons
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run with Docker
 
-## Learn More
+```bash
+docker compose up --build   # http://localhost:3001
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    layout.tsx            # fonts, metadata, link previews, global providers
+    page.tsx              # page sections and footer
+    opengraph-image.tsx   # generated link-preview image
+    globals.css           # theme colors (monochrome palette) and utilities
+    icon.svg              # favicon / logo
+  components/             # Hero, About, Experience, Activities, Projects, Skills, Contact, Navbar
+public/
+  Pallavi_Pandey_Resume.pdf
+  Pallavi_Pandey_Trainer_Resume.pdf
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Updating content
 
-## Deploy on Vercel
+Each section keeps its content in an array at the top of its component file:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| To change… | Edit |
+| --- | --- |
+| Jobs | `src/components/Experience.tsx` → `experiences` |
+| Talks, workshops, teaching | `src/components/Activities.tsx` → `activities` |
+| Projects | `src/components/Projects.tsx` → `projects` |
+| Skills | `src/components/Skills.tsx` → `categories` |
+| Résumés | replace the PDFs in `public/` (keep the file names) |
+| Colors | the `@theme` block in `src/app/globals.css` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Hosted on Vercel at https://pallavipandey.vercel.app.

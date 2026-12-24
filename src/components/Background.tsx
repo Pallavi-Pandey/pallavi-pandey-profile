@@ -1,11 +1,10 @@
-import React from 'react';
-
 const Background = () => {
     return (
-        <div className="fixed inset-0 -z-10 grid-bg overflow-hidden">
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-primary/10 blur-[120px] rounded-full" />
-            <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-brand-accent/10 blur-[100px] rounded-full" />
-            <div className="absolute top-[20%] right-[10%] w-[20%] h-[20%] bg-brand-secondary/5 blur-[80px] rounded-full" />
+        <div className="fixed inset-0 -z-10 grid-bg grain overflow-hidden" aria-hidden="true">
+            {/* Soft gray light pools and a vignette for a monochrome, low-key look */}
+            <div className="absolute top-[-10%] left-[-10%] w-[45%] h-[45%] bg-white/[0.06] blur-[120px] rounded-full" />
+            <div className="absolute bottom-[5%] right-[-5%] w-[35%] h-[35%] bg-white/[0.04] blur-[110px] rounded-full" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]" />
         </div>
     );
 };

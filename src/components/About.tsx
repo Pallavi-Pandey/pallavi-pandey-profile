@@ -1,8 +1,7 @@
 "use client";
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { GraduationCap, Award, Heart } from 'lucide-react';
+import { Award, Heart } from 'lucide-react';
 
 const About = () => {
     return (

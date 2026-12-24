@@ -1,46 +1,95 @@
 "use client";
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Activities', href: '#activities' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Contact', href: '#contact' },
+];
 
 const Navbar = () => {
-    const navLinks = [
-        { name: 'About', href: '#about' },
-        { name: 'Experience', href: '#experience' },
-        { name: 'Activities', href: '#activities' },
-        { name: 'Projects', href: '#projects' },
-        { name: 'Skills', href: '#skills' },
-    ];
+    const [open, setOpen] = useState(false);
+
+    // Close the mobile menu with Escape
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [open]);
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center p-6">
-            <div className="glass px-8 py-3 rounded-full flex items-center gap-8 border border-white/10 shadow-2xl">
-                {/* Logo — links to home */}
-                <a href="#home" className="flex items-center gap-2 group">
-                    <Image
-                        src="/icon.svg"
-                        alt="Logo"
-                        width={32}
-                        height={32}
-                        className="rounded-lg scale-90 group-hover:scale-100 transition-transform duration-300"
-                    />
-                </a>
-                <div className="hidden md:flex items-center gap-6">
-                    {navLinks.map((link) => (
+        <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center p-4 md:p-6">
+            <div
+                className="glass w-full md:w-auto max-w-5xl px-5 md:px-8 py-3 rounded-3xl md:rounded-full border border-white/10 shadow-2xl"
+                style={open ? { background: 'rgba(17, 17, 17, 0.97)' } : undefined}
+            >
+                <div className="flex items-center justify-between gap-8">
+                    {/* Logo — links to home */}
+                    <a href="#home" className="flex items-center gap-2 group" aria-label="Back to top">
+                        <Image
+                            src="/icon.svg"
+                            alt=""
+                            width={32}
+                            height={32}
+                            className="rounded-lg scale-90 group-hover:scale-100 transition-transform duration-300"
+                        />
+                    </a>
+
+                    <div className="hidden md:flex items-center gap-6">
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                className="text-sm font-medium text-text-muted hover:text-white transition-colors"
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
                         <a
-                            key={link.name}
-                            href={link.href}
-                            className="text-sm font-medium text-text-muted hover:text-brand-primary transition-colors"
+                            href="/Pallavi_Pandey_Resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-white text-black px-4 py-1.5 rounded-full text-xs font-bold hover:bg-neutral-300 transition-colors"
                         >
-                            {link.name}
+                            Résumé
                         </a>
-                    ))}
+                        <button
+                            type="button"
+                            onClick={() => setOpen((v) => !v)}
+                            className="md:hidden p-2 rounded-full text-text-muted hover:text-white hover:bg-white/5 transition-colors"
+                            aria-label={open ? 'Close menu' : 'Open menu'}
+                            aria-expanded={open}
+                            aria-controls="mobile-menu"
+                        >
+                            {open ? <X size={20} /> : <Menu size={20} />}
+                        </button>
+                    </div>
                 </div>
-                <a
-                    href="mailto:pallavipandey181@gmail.com"
-                    className="bg-brand-primary/10 text-brand-primary px-4 py-1.5 rounded-full text-xs font-bold border border-brand-primary/20 hover:bg-brand-primary/20 transition-all"
-                >
-                    Hire Me
-                </a>
+
+                {open && (
+                    <div id="mobile-menu" className="md:hidden flex flex-col pt-4 pb-2 mt-3 border-t border-white/10">
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                onClick={() => setOpen(false)}
+                                className="py-2.5 text-sm font-medium text-text-muted hover:text-white transition-colors"
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+                    </div>
+                )}
             </div>
         </nav>
     );

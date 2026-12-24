@@ -88,7 +88,7 @@ const Experience = () => {
                             transition={{ delay: index * 0.2, duration: 0.6 }}
                             className="relative pl-8"
                         >
-                            <div className="absolute top-0 left-[-9px] w-4 h-4 rounded-full bg-brand-primary shadow-[0_0_10px_#00f2ff]" />
+                            <div className="absolute top-0 left-[-9px] w-4 h-4 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(255,255,255,0.35)]" />
 
                             <div className="glass p-6 rounded-2xl border border-white/5 hover:border-brand-primary/20 transition-all group">
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">

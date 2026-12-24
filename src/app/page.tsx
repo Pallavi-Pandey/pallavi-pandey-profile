@@ -4,6 +4,15 @@ import Experience from "@/components/Experience";
 import Activities from "@/components/Activities";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
+import Contact from "@/components/Contact";
+
+const footerLinks = [
+  { name: "GitHub", href: "https://github.com/Pallavi-Pandey" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/pallavi181/" },
+  { name: "LeetCode", href: "https://leetcode.com/u/Pallavi-Pandey/" },
+  { name: "Kaggle", href: "https://www.kaggle.com/pallavi023" },
+  { name: "X", href: "https://x.com/pallavipp_023" },
+];
 
 export default function Home() {
   return (
@@ -14,18 +23,25 @@ export default function Home() {
       <Activities />
       <Projects />
       <Skills />
+      <Contact />
 
-      {/* Footer Section */}
       <footer className="py-12 border-t border-white/5 text-center px-6">
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">
-          <p className="text-brand-primary font-bold text-2xl tracking-tighter">PP<span className="text-white">.</span></p>
-          <p className="text-text-muted text-sm">© {new Date().getFullYear()} Pallavi Pandey. Built with React & Next.js.</p>
-          <div className="flex justify-center gap-6">
-            <a href="https://github.com/Pallavi-Pandey" target="_blank" className="text-xs text-text-muted hover:text-brand-primary transition-colors">GitHub</a>
-            <a href="https://www.linkedin.com/in/pallavi181/" target="_blank" className="text-xs text-text-muted hover:text-brand-primary transition-colors">LinkedIn</a>
-            <a href="https://leetcode.com/u/Pallavi-Pandey/" target="_blank" className="text-xs text-text-muted hover:text-brand-primary transition-colors">LeetCode</a>
-            <a href="mailto:pallavipandey181@gmail.com" className="text-xs text-text-muted hover:text-brand-primary transition-colors">Email</a>
+          <p className="text-white font-bold text-2xl tracking-tighter">PP<span className="text-text-muted">.</span></p>
+          <div className="flex flex-wrap justify-center gap-6">
+            {footerLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-text-muted hover:text-white transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
+          <p className="text-text-muted text-xs">© {new Date().getFullYear()} Pallavi Pandey. Built with Next.js &amp; Tailwind CSS.</p>
         </div>
       </footer>
     </>
