@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Box, Sparkles, MapPin, Brain, Video, FileText, Layers, TrendingUp, Mic } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import { ArrowUpRight, Github, ExternalLink, Box, Sparkles, MapPin, Brain, Video, FileText, Layers, TrendingUp, Mic } from 'lucide-react';
 
 const Projects = () => {
     const projects = [
@@ -75,69 +76,66 @@ const Projects = () => {
     ];
 
     return (
-        <section id="projects" className="py-24 px-6 max-w-6xl mx-auto">
+        <section id="projects" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="space-y-12"
             >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Featured <span className="text-brand-accent">Projects</span></h2>
-                        <div className="w-20 h-1 bg-brand-accent rounded-full" />
-                    </div>
-                    <p className="text-text-muted max-w-md">Bridging the gap between robust backend engineering and data-driven intelligence.</p>
-                </div>
+                <SectionHeading
+                    index="04"
+                    label="Projects"
+                    title="Selected work"
+                    description="Backend engineering and data-driven intelligence, from voice agents to DeFi."
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="group glass rounded-3xl overflow-hidden border border-white/5 hover:border-brand-accent/30 transition-all flex flex-col"
-                        >
-                            <div className="h-48 bg-gradient-to-br from-brand-accent/20 to-transparent p-8 flex items-center justify-center relative overflow-hidden">
-                                <div className="absolute inset-0 opacity-10 grid-bg" />
-                                <motion.div
-                                    whileHover={{ scale: 1.1, rotate: 5 }}
-                                    className="p-5 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 text-brand-accent relative z-10"
-                                >
-                                    <project.icon size={40} />
-                                </motion.div>
-                            </div>
-
-                            <div className="p-6 flex flex-grow flex-col">
-                                <h3 className="text-xl font-bold mb-3 group-hover:text-brand-accent transition-colors">{project.title}</h3>
-                                <p className="text-text-muted text-sm leading-relaxed mb-6 flex-grow">{project.description}</p>
-
-                                <div className="flex flex-wrap gap-2 mb-6">
-                                    {project.tech.map((t) => (
-                                        <span key={t} className="text-[10px] uppercase font-mono bg-brand-accent/5 text-brand-accent/80 px-2 py-0.5 rounded border border-brand-accent/10">
-                                            {t}
-                                        </span>
-                                    ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {projects.map((project, index) => {
+                        const primary = project.demoLink ?? project.sourceLink;
+                        return (
+                            <motion.article
+                                key={index}
+                                initial={{ opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
+                                className="spotlight group relative glass rounded-2xl border border-white/10 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col"
+                            >
+                                <div className="flex items-start justify-between mb-8">
+                                    <div className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white">
+                                        <project.icon size={20} />
+                                    </div>
+                                    <span className="font-mono text-xs text-text-muted">{String(index + 1).padStart(2, '0')}</span>
                                 </div>
 
-                                <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+                                <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
+                                    <a href={primary} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-white/60">
+                                        {project.title}
+                                    </a>
+                                </h3>
+                                <p className="text-text-muted text-sm leading-relaxed mt-3 mb-6 flex-grow">{project.description}</p>
+
+                                <p className="font-mono text-xs text-text-muted leading-relaxed mb-6">
+                                    {project.tech.join(' · ')}
+                                </p>
+
+                                <div className="relative z-10 flex items-center gap-5 pt-5 border-t border-white/10 text-sm">
                                     {project.sourceLink && (
-                                        <a href={project.sourceLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors">
-                                            <Github size={14} /> Source
+                                        <a href={project.sourceLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-medium text-text-muted hover:text-white transition-colors">
+                                            <Github size={15} /> Source
                                         </a>
                                     )}
                                     {project.demoLink && (
-                                        <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors">
-                                            <ExternalLink size={14} /> Demo
+                                        <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-medium text-text-muted hover:text-white transition-colors">
+                                            <ExternalLink size={15} /> Live
                                         </a>
                                     )}
+                                    <ArrowUpRight size={18} className="ml-auto text-text-muted group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                                 </div>
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.article>
+                        );
+                    })}
                 </div>
             </motion.div>
         </section>

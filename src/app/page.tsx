@@ -5,6 +5,7 @@ import Activities from "@/components/Activities";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
+import Marquee from "@/components/Marquee";
 
 const footerLinks = [
   { name: "GitHub", href: "https://github.com/Pallavi-Pandey" },
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Marquee />
       <About />
       <Experience />
       <Activities />

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import SectionHeading from './SectionHeading';
 import {
     Code2,
     Database,
@@ -52,50 +53,57 @@ const Skills = () => {
     ];
 
     return (
-        <section id="skills" className="py-24 px-6 bg-white/[0.02]">
-            <div className="max-w-6xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4">Technical <span className="text-brand-secondary">Arsenal</span></h2>
-                    <p className="text-text-muted max-w-2xl mx-auto">A comprehensive collection of tools and technologies I use to build intelligent, scalable solutions.</p>
-                </motion.div>
+        <section id="skills" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+            >
+                <SectionHeading
+                    index="05"
+                    label="Skills"
+                    title="Tools I use"
+                    description="The languages, frameworks and platforms behind the work above."
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="border-t border-white/10">
                     {categories.map((category, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="glass p-8 rounded-3xl border border-white/5 hover:border-brand-secondary/20 transition-all hover:bg-white/[0.04] group"
+                            transition={{ delay: index * 0.05, duration: 0.4 }}
+                            className="grid md:grid-cols-[16rem_1fr] gap-4 md:gap-10 py-7 border-b border-white/10"
                         >
-                            <div className="flex items-center gap-4 mb-6">
-                                <div className="p-3 rounded-2xl bg-brand-secondary/10 text-brand-secondary group-hover:scale-110 transition-transform">
-                                    <category.icon size={24} />
-                                </div>
-                                <h3 className="text-xl font-bold">{category.title}</h3>
+                            <div className="flex items-center gap-3 text-white">
+                                <category.icon size={18} className="text-text-muted" />
+                                <h3 className="font-bold">{category.title}</h3>
                             </div>
 
-                            <div className="flex flex-wrap gap-2">
+                            <motion.div
+                                className="flex flex-wrap gap-2"
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, margin: '-40px' }}
+                                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03, delayChildren: 0.15 } } }}
+                            >
                                 {category.skills.map((skill) => (
-                                    <span
+                                    <motion.span
+                                        variants={{ hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 260, damping: 20 } } }}
+                                        whileHover={{ y: -2 }}
                                         key={skill}
-                                        className="px-3 py-1.5 rounded-xl bg-white/5 text-xs font-medium text-text-muted hover:text-white hover:bg-white/10 border border-white/5 transition-colors"
+                                        className="px-3 py-1.5 rounded-full border border-white/10 text-sm text-text-muted hover:text-white hover:border-white/30 hover:bg-white/5 transition-colors cursor-default"
                                     >
                                         {skill}
-                                    </span>
+                                    </motion.span>
                                 ))}
-                            </div>
+                            </motion.div>
                         </motion.div>
                     ))}
                 </div>
-            </div>
+            </motion.div>
         </section>
     );
 };

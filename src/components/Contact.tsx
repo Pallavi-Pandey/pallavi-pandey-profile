@@ -18,7 +18,7 @@ const Contact = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="glass rounded-[2rem] border border-white/10 p-8 md:p-14 text-center space-y-10"
+                className="spotlight glass rounded-[2rem] border border-white/10 p-8 md:p-14 text-center space-y-10"
             >
                 <div className="space-y-4">
                     <h2 className="text-3xl md:text-5xl font-bold">Let&apos;s <span className="text-gradient">work together</span></h2>
@@ -29,7 +29,7 @@ const Contact = () => {
 
                 <a
                     href="mailto:pallavipandey181@gmail.com"
-                    className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-full font-bold text-base md:text-lg hover:bg-neutral-300 transition-colors"
+                    className="shine inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-full font-bold text-base md:text-lg hover:bg-neutral-300 transition-colors"
                 >
                     <Mail size={20} /> pallavipandey181@gmail.com
                 </a>
@@ -41,7 +41,7 @@ const Contact = () => {
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-white/25 hover:bg-white/[0.06] transition-colors"
+                            className="group p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-1 transition-all duration-300"
                         >
                             <div className="flex items-center justify-between mb-3 text-text-muted group-hover:text-white transition-colors">
                                 <link.icon size={18} />

@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react';
 const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Activities', href: '#activities' },
+    { name: 'Talks', href: '#activities' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
@@ -15,6 +15,22 @@ const navLinks = [
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
+    const [active, setActive] = useState('');
+
+    // Highlight the link for the section currently in the middle of the screen
+    useEffect(() => {
+        const sections = navLinks
+            .map((l) => document.querySelector(l.href))
+            .filter((el): el is Element => el !== null);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`));
+            },
+            { rootMargin: '-45% 0px -50% 0px' }
+        );
+        sections.forEach((s) => observer.observe(s));
+        return () => observer.disconnect();
+    }, []);
 
     // Close the mobile menu with Escape
     useEffect(() => {
@@ -42,12 +58,15 @@ const Navbar = () => {
                         />
                     </a>
 
-                    <div className="hidden md:flex items-center gap-6">
+                    <div className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => (
                             <a
                                 key={link.name}
                                 href={link.href}
-                                className="text-sm font-medium text-text-muted hover:text-white transition-colors"
+                                aria-current={active === link.href ? 'true' : undefined}
+                                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                                    active === link.href ? 'text-white bg-white/10' : 'text-text-muted hover:text-white'
+                                }`}
                             >
                                 {link.name}
                             </a>
@@ -59,7 +78,7 @@ const Navbar = () => {
                             href="/Pallavi_Pandey_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-white text-black px-4 py-1.5 rounded-full text-xs font-bold hover:bg-neutral-300 transition-colors"
+                            className="shine bg-white text-black px-4 py-1.5 rounded-full text-xs font-bold hover:bg-neutral-300 transition-colors"
                         >
                             Résumé
                         </a>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import SectionHeading from './SectionHeading';
 
 const Experience = () => {
     const experiences = [
@@ -65,60 +66,60 @@ const Experience = () => {
     ];
 
     return (
-        <section id="experience" className="py-24 px-6 max-w-5xl mx-auto">
+        <section id="experience" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="space-y-12"
             >
-                <div className="text-center md:text-left">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4">Professional <span className="text-brand-primary">Experience</span></h2>
-                    <div className="w-20 h-1 bg-brand-primary rounded-full md:mx-0 mx-auto" />
-                </div>
+                <SectionHeading index="02" label="Experience" title="Where I've worked" />
 
-                <div className="relative border-l-2 border-white/10 ml-4 md:ml-0 space-y-12 pb-8">
+                <ol className="relative">
                     {experiences.map((exp, index) => (
-                        <motion.div
+                        <motion.li
                             key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: index * 0.2, duration: 0.6 }}
-                            className="relative pl-8"
+                            transition={{ delay: index * 0.08, duration: 0.5 }}
+                            className="group relative grid md:grid-cols-[13rem_1fr] gap-4 md:gap-10 py-10 border-t border-white/10 last:border-b"
                         >
-                            <div className="absolute top-0 left-[-9px] w-4 h-4 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(255,255,255,0.35)]" />
+                            {/* Line that sweeps across the top border on hover */}
+                            <span aria-hidden="true" className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-white/60 transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                            <div className="flex md:flex-col items-center md:items-start gap-3">
+                                <span className="font-mono text-xs text-text-muted group-hover:text-white transition-colors">{exp.period.replace(' - ', ' — ')}</span>
+                                {index === 0 && (
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-white border border-white/20 rounded-full px-2 py-0.5">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-white" /> Current
+                                    </span>
+                                )}
+                            </div>
 
-                            <div className="glass p-6 rounded-2xl border border-white/5 hover:border-brand-primary/20 transition-all group">
-                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                                    <div>
-                                        <h3 className="text-xl font-bold group-hover:text-brand-primary transition-colors">{exp.role}</h3>
-                                        <p className="text-brand-secondary text-sm font-medium">{exp.company}</p>
-                                    </div>
-                                    <span className="text-text-muted text-xs font-mono bg-white/5 px-3 py-1 rounded-full border border-white/5">{exp.period}</span>
-                                </div>
+                            <div>
+                                <h3 className="text-2xl font-bold text-white tracking-tight group-hover:translate-x-1 transition-transform duration-300">{exp.role}</h3>
+                                <p className="text-text-muted text-sm mt-1">{exp.company}</p>
 
-                                <ul className="space-y-3 mb-6">
+                                <ul className="mt-5 space-y-2.5">
                                     {exp.description.map((item, idx) => (
-                                        <li key={idx} className="text-text-muted text-sm leading-relaxed flex gap-2">
-                                            <span className="text-brand-primary mt-1.5">•</span>
+                                        <li key={idx} className="text-text-muted text-[15px] leading-relaxed flex gap-3">
+                                            <span className="mt-[0.7em] h-px w-3 shrink-0 bg-white/30" />
                                             {item}
                                         </li>
                                     ))}
                                 </ul>
 
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-2 mt-6">
                                     {exp.tech.map((t) => (
-                                        <span key={t} className="text-[10px] uppercase tracking-wider font-bold bg-white/5 px-2 py-1 rounded border border-white/5 text-text-muted">
+                                        <span key={t} className="text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-text-muted">
                                             {t}
                                         </span>
                                     ))}
                                 </div>
                             </div>
-                        </motion.div>
+                        </motion.li>
                     ))}
-                </div>
+                </ol>
             </motion.div>
         </section>
     );

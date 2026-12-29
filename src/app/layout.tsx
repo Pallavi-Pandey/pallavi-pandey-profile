@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Background from "@/components/Background";
 import MotionProvider from "@/components/MotionProvider";
+import ScrollProgress from "@/components/ScrollProgress";
+import Spotlight from "@/components/Spotlight";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -59,7 +61,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-white/20 selection:text-white`}
       >
         <MotionProvider>
+          <ScrollProgress />
           <Background />
+          <Spotlight />
           <Navbar />
           <main className="relative z-10">
             {children}
