@@ -11,7 +11,7 @@ const ScrollProgress = () => {
         <motion.div
             aria-hidden="true"
             style={{ scaleX }}
-            className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-white/20 via-white to-white/20 z-[60]"
+            className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-accent-gradient z-[60]"
         />
     );
 };

@@ -1,11 +1,15 @@
 "use client";
 
-import React from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
-import { ArrowUpRight, Github, ExternalLink, Box, Sparkles, MapPin, Brain, Video, FileText, Layers, TrendingUp, Mic } from 'lucide-react';
+import { accentAt, accentStyle } from './accents';
+import { ArrowUpRight, Github, ExternalLink, Eye, BookOpen, UserSearch, ListChecks, Plug, ImagePlus, ChevronDown, Box, Sparkles, MapPin, Brain, Video, FileText, Layers, TrendingUp, Mic } from 'lucide-react';
+
+const INITIAL = 9;
 
 const Projects = () => {
+    const [showAll, setShowAll] = useState(false);
     const projects = [
         {
             title: "AI Financial Modeling & Decision Intelligence",
@@ -72,8 +76,61 @@ const Projects = () => {
             tech: ["Solidity", "Ethereum", "Hardhat", "Web3.js", "React", "IPFS"],
             icon: Layers,
             sourceLink: "https://github.com/Pallavi-Pandey/defi-lending-protocol"
+        },
+        {
+            title: "Image Captioning AI",
+            description: "Accessible captioning system for visually impaired users. A BLIP vision-language model describes each image in natural language and text-to-speech reads the caption aloud, behind a high-contrast, audio-first UI.",
+            tech: ["PyTorch", "BLIP", "Transformers", "FastAPI", "React", "gTTS", "Docker"],
+            icon: Eye,
+            sourceLink: "https://github.com/Pallavi-Pandey/image-captioning-ai"
+        },
+        {
+            title: "Kahaniyaa Story App",
+            description: "Storytelling platform that turns scenarios, images or characters into stories in English, Hindi and Tamil, then narrates them with neural TTS. Background jobs run through Celery and Redis.",
+            tech: ["FastAPI", "GPT-4", "Azure TTS", "Azure Vision", "Celery", "Redis"],
+            icon: BookOpen,
+            sourceLink: "https://github.com/Pallavi-Pandey/kahaniyaa-story-app"
+        },
+        {
+            title: "Skill Hunt: AI Hiring Assistant",
+            description: "Recruitment chatbot that screens tech candidates. It detects their stack, asks 3-5 questions matched to their level, gives instant feedback, and saves transcripts as JSON for ATS use.",
+            tech: ["Python", "Streamlit", "Gemini 2.0 Flash", "Groq", "Llama 3.3"],
+            icon: UserSearch,
+            sourceLink: "https://github.com/Pallavi-Pandey/skill-hunt-app"
+        },
+        {
+            title: "Task Queue System",
+            description: "Background job processing service with a REST API for job management, asynchronous Celery workers and a Redis broker. Documented with Swagger and covered by a test suite at 88% coverage.",
+            tech: ["FastAPI", "Celery", "Redis", "SQLite", "Pytest"],
+            icon: ListChecks,
+            sourceLink: "https://github.com/Pallavi-Pandey/task-queue-system"
+        },
+        {
+            title: "MCP Docs Search Server",
+            description: "Model Context Protocol server that lets AI assistants search and read documentation for LangChain, LlamaIndex and OpenAI, using web search to find the right pages and returning their text.",
+            tech: ["Python", "FastMCP", "MCP", "Serper API"],
+            icon: Plug,
+            sourceLink: "https://github.com/Pallavi-Pandey/mcp-server-project"
+        },
+        {
+            title: "AI Image Generator",
+            description: "Web app that turns text prompts into AI-generated images in real time, with a responsive React front end and an Express API.",
+            tech: ["React", "Tailwind CSS", "Node.js", "Express"],
+            icon: ImagePlus,
+            sourceLink: "https://github.com/Pallavi-Pandey/ai-image-generator"
         }
     ];
+
+    // Strongest work first; the rest sits behind "Show more"
+    const order = [
+        "AI Financial Modeling & Decision Intelligence", "AI Voice Assistant", "Image Captioning AI",
+        "AI Healthcare System", "Kahaniyaa Story App", "Skill Hunt: AI Hiring Assistant",
+        "AI Video Dubbing Pipeline", "Task Queue System", "DeFi Lending Protocol",
+        "MCP Docs Search Server", "Taxi Fare Predictor", "IITM BS Portal Gen AI",
+        "AI Image Generator", "My Technical Blog", "Unique Mart E-Commerce",
+    ];
+    const sorted = [...projects].sort((a, b) => order.indexOf(a.title) - order.indexOf(b.title));
+    const visible = showAll ? sorted : sorted.slice(0, INITIAL);
 
     return (
         <section id="projects" className="py-24 md:py-32 px-6 max-w-6xl mx-auto">
@@ -87,11 +144,11 @@ const Projects = () => {
                     index="04"
                     label="Projects"
                     title="Selected work"
-                    description="Backend engineering and data-driven intelligence, from voice agents to DeFi."
+                    description={`${projects.length} completed projects, from voice agents and vision models to DeFi.`}
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {projects.map((project, index) => {
+                    {visible.map((project, index) => {
                         const primary = project.demoLink ?? project.sourceLink;
                         return (
                             <motion.article
@@ -100,13 +157,15 @@ const Projects = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
-                                className="spotlight group relative glass rounded-2xl border border-white/10 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col"
+                                layout
+                                style={accentStyle(index)}
+                                className="glow-card spotlight group relative glass rounded-2xl border border-white/10 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col"
                             >
                                 <div className="flex items-start justify-between mb-8">
-                                    <div className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white">
+                                    <div className={`p-2.5 rounded-xl border ${accentAt(index).tile} ${accentAt(index).text} group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300`}>
                                         <project.icon size={20} />
                                     </div>
-                                    <span className="font-mono text-xs text-text-muted">{String(index + 1).padStart(2, '0')}</span>
+                                    <span className={`font-mono text-xs text-text-muted ${accentAt(index).hoverText} transition-colors`}>{String(index + 1).padStart(2, '0')}</span>
                                 </div>
 
                                 <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
@@ -136,6 +195,29 @@ const Projects = () => {
                             </motion.article>
                         );
                     })}
+                </div>
+
+                <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    {projects.length > INITIAL && (
+                        <button
+                            type="button"
+                            id="projects-toggle"
+                            onClick={() => setShowAll((v) => !v)}
+                            aria-expanded={showAll}
+                            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-sm font-bold text-white hover:bg-white/10 hover:border-white/40 transition-colors"
+                        >
+                            {showAll ? 'Show fewer' : `Show ${projects.length - INITIAL} more projects`}
+                            <ChevronDown size={16} className={`transition-transform duration-300 ${showAll ? 'rotate-180' : 'group-hover:translate-y-0.5'}`} />
+                        </button>
+                    )}
+                    <a
+                        href="https://github.com/Pallavi-Pandey?tab=repositories"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-text-muted hover:text-white transition-colors"
+                    >
+                        <Github size={16} /> Everything else on GitHub <ArrowUpRight size={14} />
+                    </a>
                 </div>
             </motion.div>
         </section>

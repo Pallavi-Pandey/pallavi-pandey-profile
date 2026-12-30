@@ -7,6 +7,11 @@
   --color-bg-deep: #0a0a0a;
   --color-bg-card: #111111;
   --color-text-muted: #9a9a9a;
+  /* Accent palette, used sparingly on the dark base */
+  --color-accent-indigo: #818cf8;
+  --color-accent-teal: #2dd4bf;
+  --color-accent-amber: #fbbf24;
+  --color-accent-rose: #fb7185;
 }
 
 :root {
@@ -58,10 +63,21 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Slowly shifting multi-color gradient text */
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #8a8a8a 100%);
+  background: linear-gradient(100deg, #818cf8 0%, #2dd4bf 30%, #fbbf24 55%, #fb7185 80%, #818cf8 100%);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: gradient-shift 10s ease-in-out infinite;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.bg-accent-gradient {
+  background: linear-gradient(90deg, #818cf8, #2dd4bf, #fbbf24, #fb7185);
 }
 
 .glow-border:hover {
@@ -136,11 +152,47 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgba(255, 255, 255, 0.07)), transparent 45%);
 }
 .spotlight:hover::before { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-drift, .animate-drift-slow, .marquee-track { animation: none; }
   .shine::after { display: none; }
+}
+
+/* Rotating gradient border that appears on hover (cards set --accent) */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-card { position: relative; }
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0%, var(--accent, #818cf8) 12%, transparent 28%, transparent 60%, var(--accent, #818cf8) 75%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: spin-angle 4s linear infinite;
+}
+.glow-card:hover::after { opacity: 1; }
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+/* Word swap in the hero tagline */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient, .glow-card::after, .animate-float { animation: none; }
 }

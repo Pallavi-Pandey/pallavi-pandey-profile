@@ -24,7 +24,12 @@ const Navbar = () => {
             .filter((el): el is Element => el !== null);
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`));
+                entries.forEach((e) => {
+                    const id = `#${e.target.id}`;
+                    if (e.isIntersecting) setActive(id);
+                    // Clear when the active section leaves, e.g. scrolling back up to the hero
+                    else setActive((cur) => (cur === id ? '' : cur));
+                });
             },
             { rootMargin: '-45% 0px -50% 0px' }
         );

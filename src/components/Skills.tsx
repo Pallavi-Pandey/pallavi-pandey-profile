@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
+import { accentAt } from './accents';
 import {
     Code2,
     Database,
@@ -75,10 +76,11 @@ const Skills = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.05, duration: 0.4 }}
-                            className="grid md:grid-cols-[16rem_1fr] gap-4 md:gap-10 py-7 border-b border-white/10"
+                            style={{ '--accent': accentAt(index).hex } as React.CSSProperties}
+                            className="group/row grid md:grid-cols-[16rem_1fr] gap-4 md:gap-10 py-7 border-b border-white/10"
                         >
                             <div className="flex items-center gap-3 text-white">
-                                <category.icon size={18} className="text-text-muted" />
+                                <category.icon size={18} className={accentAt(index).text} />
                                 <h3 className="font-bold">{category.title}</h3>
                             </div>
 
@@ -94,7 +96,7 @@ const Skills = () => {
                                         variants={{ hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 260, damping: 20 } } }}
                                         whileHover={{ y: -2 }}
                                         key={skill}
-                                        className="px-3 py-1.5 rounded-full border border-white/10 text-sm text-text-muted hover:text-white hover:border-white/30 hover:bg-white/5 transition-colors cursor-default"
+                                        className="px-3 py-1.5 rounded-full border border-white/10 text-sm text-text-muted hover:text-white hover:border-[var(--accent)] hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] transition-colors cursor-default"
                                     >
                                         {skill}
                                     </motion.span>

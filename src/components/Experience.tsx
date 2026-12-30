@@ -86,12 +86,12 @@ const Experience = () => {
                             className="group relative grid md:grid-cols-[13rem_1fr] gap-4 md:gap-10 py-10 border-t border-white/10 last:border-b"
                         >
                             {/* Line that sweeps across the top border on hover */}
-                            <span aria-hidden="true" className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-white/60 transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                            <span aria-hidden="true" className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-accent-gradient transition-transform duration-700 ease-out group-hover:scale-x-100" />
                             <div className="flex md:flex-col items-center md:items-start gap-3">
                                 <span className="font-mono text-xs text-text-muted group-hover:text-white transition-colors">{exp.period.replace(' - ', ' — ')}</span>
                                 {index === 0 && (
-                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-white border border-white/20 rounded-full px-2 py-0.5">
-                                        <span className="h-1.5 w-1.5 rounded-full bg-white" /> Current
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-accent-teal border border-accent-teal/30 bg-accent-teal/10 rounded-full px-2 py-0.5">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-accent-teal animate-pulse motion-reduce:animate-none" /> Current
                                     </span>
                                 )}
                             </div>
@@ -103,7 +103,7 @@ const Experience = () => {
                                 <ul className="mt-5 space-y-2.5">
                                     {exp.description.map((item, idx) => (
                                         <li key={idx} className="text-text-muted text-[15px] leading-relaxed flex gap-3">
-                                            <span className="mt-[0.7em] h-px w-3 shrink-0 bg-white/30" />
+                                            <span className="mt-[0.7em] h-px w-3 shrink-0 bg-white/30 group-hover:bg-accent-teal transition-colors" />
                                             {item}
                                         </li>
                                     ))}

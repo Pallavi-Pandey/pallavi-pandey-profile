@@ -24,10 +24,10 @@ const SectionHeading = ({ index, label, title, description, action }: Props) => 
     >
         <div className="space-y-4">
             <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
-                <span className="text-white">{index}</span>
+                <span className="text-gradient font-bold">{index}</span>
                 <motion.span
                     variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, ease } } }}
-                    className="h-px w-8 bg-white/30 origin-left"
+                    className="h-px w-10 bg-accent-gradient origin-left"
                 />
                 <motion.span variants={{ hidden: { opacity: 0, x: -8 }, show: { opacity: 1, x: 0, transition: { delay: 0.3, duration: 0.6, ease } } }}>
                     {label}

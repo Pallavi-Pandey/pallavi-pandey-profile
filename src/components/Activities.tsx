@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
+import { accentAt, accentStyle } from './accents';
 import { Presentation, GraduationCap, MapPin, Clock, Boxes, Sparkles, Brain, ShieldAlert, Network, Calculator, FileText } from 'lucide-react';
 
 const Activities = () => {
@@ -120,10 +121,11 @@ const Activities = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: (index % 2) * 0.1, duration: 0.5 }}
-                            className="spotlight glass p-7 rounded-2xl border border-white/10 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                            style={accentStyle(index)}
+                            className="glow-card spotlight group glass p-7 rounded-2xl border border-white/10 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                         >
                             <div className="flex items-start justify-between gap-4 mb-5">
-                                <div className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white">
+                                <div className={`p-2.5 rounded-xl border ${accentAt(index).tile} ${accentAt(index).text} group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300`}>
                                     <activity.icon size={20} />
                                 </div>
                                 <span className="font-mono text-[11px] text-text-muted text-right">{activity.date}</span>

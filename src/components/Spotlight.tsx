@@ -39,7 +39,7 @@ const Spotlight = () => {
         <div
             id="cursor-glow"
             aria-hidden="true"
-            className="pointer-events-none fixed top-0 left-0 -z-10 h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-500 bg-[radial-gradient(circle,rgba(255,255,255,0.06),transparent_60%)]"
+            className="pointer-events-none fixed top-0 left-0 -z-10 h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-500 bg-[radial-gradient(circle,rgba(129,140,248,0.09),rgba(45,212,191,0.04)_35%,transparent_60%)]"
         />
     );
 };

@@ -3,6 +3,8 @@
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail, Code, FileText, MapPin, ArrowDown } from 'lucide-react';
 import CountUp from './CountUp';
+import HeroArt from './HeroArt';
+import RotatingWord from './RotatingWord';
 
 const socials = [
     { icon: Github, href: "https://github.com/Pallavi-Pandey", label: "GitHub" },
@@ -13,7 +15,7 @@ const socials = [
 
 const stats = [
     { value: 4, suffix: "+", label: "Years building" },
-    { value: 9, suffix: "", label: "Projects" },
+    { value: 15, suffix: "", label: "Projects" },
     { value: 8, suffix: "", label: "Talks & courses" },
 ];
 
@@ -43,7 +45,8 @@ const Hero = () => {
     const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.25]);
 
     return (
-        <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-28 pb-16">
+        <section id="home" className="relative min-h-screen flex flex-col justify-center px-6 pt-28 pb-16 overflow-hidden">
+            <HeroArt />
             <motion.div
                 variants={container}
                 initial="hidden"
@@ -54,8 +57,8 @@ const Hero = () => {
                 <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-10">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-text-muted text-xs font-mono">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-white opacity-60"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                            <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-accent-teal opacity-60"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-teal"></span>
                         </span>
                         Available for new opportunities
                     </div>
@@ -73,14 +76,16 @@ const Hero = () => {
                         <motion.span variants={line} className="block">Pallavi</motion.span>
                     </span>
                     <span className="block overflow-hidden pb-[0.08em]">
-                        <motion.span variants={line} className="block text-gradient">Pandey.</motion.span>
+                        <motion.span variants={line} className="block text-gradient pr-2">Pandey.</motion.span>
                     </span>
                 </motion.h1>
 
                 <div className="mt-10 grid md:grid-cols-[1.4fr_1fr] gap-10 md:gap-16 items-end">
                     <div className="space-y-8">
                         <motion.p variants={fadeUp} className="text-lg md:text-2xl text-text-muted max-w-xl leading-relaxed">
-                            <span className="text-white">Full Stack Engineer</span> building with <span className="text-white">Generative AI</span>, <span className="text-white">LLMs</span>, and intelligent <span className="text-white">data systems</span>. IIT Madras Data Science graduate.
+                            <span className="text-white">Full Stack Engineer</span> building{' '}
+                            <RotatingWord words={["Generative AI apps", "RAG pipelines", "voice agents", "data systems", "LLM workflows"]} />
+                            <span className="block mt-1">IIT Madras Data Science graduate.</span>
                         </motion.p>
 
                         <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
@@ -133,12 +138,12 @@ const Hero = () => {
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ delay: 0.7, duration: 1.2, ease }}
-                            className="absolute top-0 left-0 right-0 h-px bg-white/15 origin-left"
+                            className="absolute top-0 left-0 right-0 h-px bg-accent-gradient opacity-60 origin-left"
                         />
                         {stats.map((stat, i) => (
                             <div key={stat.label} className={`pt-5 flex flex-col-reverse ${i > 0 ? 'pl-5 border-l border-white/10' : ''}`}>
                                 <dt className="mt-1 text-xs text-text-muted">{stat.label}</dt>
-                                <dd className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+                                <dd className={`text-3xl md:text-4xl font-bold tracking-tight ${["text-accent-indigo", "text-accent-teal", "text-accent-amber"][i]}`}>
                                     <CountUp to={stat.value} suffix={stat.suffix} />
                                 </dd>
                             </div>
